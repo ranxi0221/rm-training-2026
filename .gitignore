@@ -23,3 +23,16 @@ hello
 greet
 Camera/
 W3/assets/MVS_*
+
+# colcon 编译/运行产物
+install/
+log/
+# Python 缓存与测试缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+# 标定图 / 采集的目标板照片（体积大，可随时重拍，不入库；标定结果 yaml 照常提交）
+pnp_pose_estimation/data/board_shots/
+pnp_pose_estimation/data/calib_shots/
+pnp_pose_estimation/data/calib_hik/
+pnp_pose_estimation/Camera/

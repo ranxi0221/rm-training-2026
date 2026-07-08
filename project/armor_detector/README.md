@@ -179,7 +179,7 @@ no_armor
 
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
-| `input_source` | `camera` | 输入源：`camera`（真实相机）或 `bag`（bag 回放） |
+| `input_source` | `bag` | 输入源：`bag`（默认，离线回放）或 `camera`（真实相机） |
 | `target_color` | `red` | 目标颜色：`red` / `blue` / `both` |
 | `image_topic` | `/image_raw` | 订阅的图像话题 |
 | `bag_path` | 空 | bag 文件路径（`input_source:=bag` 时需指定） |

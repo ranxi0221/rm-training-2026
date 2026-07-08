@@ -63,9 +63,9 @@ private:
 
     CameraSetIspOutFormat(hdev_, CAMERA_MEDIA_TYPE_BGR8);
 
-    // ✅ 强制关闭自动曝光，设置极低曝光
+    // 关闭自动曝光，手动设置适合目标板的曝光
     CameraSetAeState(hdev_, FALSE);
-    CameraSetExposureTime(hdev_, 3000);  // 3ms
+    CameraSetExposureTime(hdev_, 3000);  // 3ms (保持原设置)
     
     // ✅ 关闭自动增益（如果支持）
     // CameraSetAnalogGain(hdev_, 1.0);  // 最小增益

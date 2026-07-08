@@ -1,0 +1,21 @@
+# 目标板物理参数（单位：cm → 代码中自动转为米）
+
+board:
+  frame:
+    width:  15.0     # 黑方框外沿宽度 (cm) —— 实测正方形，用作 PnP 四角
+    height: 15.0     # 黑方框外沿高度 (cm)
+    border:  1.5     # 黑色边框宽度 (cm)
+  circles:
+    rows: 1          # 只有1个圆点
+    cols: 1
+    spacing: 0.0     # 单圆点无间距
+    diameter: 5.0    # 圆点直径 (cm)
+
+detection:
+  threshold_block_size: 31
+  threshold_c: 5
+  min_circle_area: 20
+  max_circle_area: 50000
+  circularity_min: 0.60
+  min_frame_area: 2000
+  frame_poly_epsilon: 0.02
