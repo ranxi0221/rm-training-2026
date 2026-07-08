@@ -123,6 +123,10 @@ class FeatureDetector:
             return result
 
         ordered, center, centers, radii, _ = chosen
+        # 角点亚像素精化：approxPolyDP 给的角是整数像素、较粗糙，直接用于 PnP
+        # 会带来 ±数厘米的距离抖动。用 cornerSubPix 把 4 个角精确到小数像素，
+        # 从源头减小逐帧抖动、提高 PnP 距离/姿态精度。
+        ordered = self._refine_corners(gray, ordered)
         result.frame_corners = ordered
         result.circle_centers = centers
         result.circle_radii = radii
@@ -474,6 +478,30 @@ class FeatureDetector:
         best = min(range(len(centers)),
                    key=lambda i: (centers[i][0]-cx_f)**2 + (centers[i][1]-cy_f)**2)
         return [centers[best]], [radii[best]]
+
+    def _refine_corners(self, gray, corners):
+        """对 4 个方框角点做亚像素精化 (cornerSubPix)。
+
+        提高角点定位精度到小数像素，减小 PnP 距离/姿态的逐帧抖动。
+        精化失败或异常时原样返回，保证鲁棒。
+        """
+        try:
+            pts = np.array(corners, dtype=np.float32).reshape(-1, 1, 2)
+            # 搜索窗口大小按框尺寸自适应，避免小框时窗口跨越到圆/边框内部
+            xs = pts[:, 0, 0]; ys = pts[:, 0, 1]
+            span = min(xs.max() - xs.min(), ys.max() - ys.min())
+            win = int(max(3, min(11, span * 0.03)))
+            criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER,
+                        30, 0.01)
+            refined = cv2.cornerSubPix(gray, pts, (win, win), (-1, -1), criteria)
+            out = [tuple(float(v) for v in p[0]) for p in refined]
+            # 精化后位置若跳变过大（异常），丢弃精化结果用原值
+            for o, c in zip(out, corners):
+                if _dist(o, c) > max(5.0, span * 0.05):
+                    return corners
+            return out
+        except cv2.error:
+            return corners
 
     @staticmethod
     def _order_corners(pts):

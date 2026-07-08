@@ -46,9 +46,8 @@ class CameraCalibrator:
         self.pattern_size = pattern_size
         self.square_size = square_size
 
-    # ----------------------------------------------------------
     # 标定主流程
-    # ----------------------------------------------------------
+    
 
     def calibrate(
         self,
